@@ -1,12 +1,12 @@
-# AI Skills Nav
+# GraemesPlace
 
 *(Or, if you prefer, **Page against the machine - Skilling in the name of...**)*
 
-AI Skills Nav is a fully-functional proof-of-concept online skilling platform. It turns Markdown and YAML source content into a static learning site for GitHub Pages.
+GraemesPlace is a fully-functional proof-of-concept online skilling platform. It turns Markdown and YAML source content into a static learning site for GitHub Pages.
 
 > **IMPORTANT**: This site is a personal project, not an indication of any confirmed future direction for the official Microsoft AI Skills Navigator platform.
 
-Explore the deployed site at [graememalcolm.github.io/ai-skills-nav](https://graememalcolm.github.io/ai-skills-nav/).
+Explore the deployed site at [graememalcolm.github.io/GraemesPlace](https://graememalcolm.github.io/GraemesPlace/).
 
 ## Content architecture
 

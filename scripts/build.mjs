@@ -618,7 +618,7 @@ function breadcrumbs(outputFile, items = []) {
   }).join("")}</ol></nav>`;
 }
 
-function shell({ outputFile, title, content, breadcrumbs: breadcrumbItems = [], sidebar = "", eyebrow = "AI Skills Nav", headerExtra = "", avatar = null, agentOptions = {}, bodyClass = "", module = null, hasModuleCards = false, restrictedTo = [], showContentOverview = false }) {
+function shell({ outputFile, title, content, breadcrumbs: breadcrumbItems = [], sidebar = "", eyebrow = "GraemesPlace", headerExtra = "", avatar = null, agentOptions = {}, bodyClass = "", module = null, hasModuleCards = false, restrictedTo = [], showContentOverview = false }) {
   const styles = relativeUrl(outputFile, path.join(outputRoot, "assets", "styles.css"));
   const script = relativeUrl(outputFile, path.join(outputRoot, "assets", "app.js"));
   const markdownScript = content.includes("data-lab-steps-url")
@@ -649,7 +649,7 @@ function shell({ outputFile, title, content, breadcrumbs: breadcrumbItems = [], 
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#f7f5f2">
-  <title>${escapeHtml(title)} | AI Skills Nav</title>
+  <title>${escapeHtml(title)} | GraemesPlace</title>
   <link rel="icon" href="${favicon}" sizes="any">
   <link rel="stylesheet" href="${styles}">
   ${markdownScript}<script src="${script}" defer></script>
@@ -1615,7 +1615,7 @@ async function build() {
     ...discoverableModules.map((item) => ({ item, type: "modules" })),
     ...discoverableCredentials.map((item) => ({ item, type: "credentials" })),
   ];
-  const homeContent = `<section class="home-hero hero-theme-home"><p class="kicker">AI Skills Nav</p><h1>Skilling in the Name of...</h1><p class="home-hero-summary">Choose a curated path or jump straight into a learning experience.</p>
+  const homeContent = `<section class="home-hero hero-theme-home"><p class="kicker">GraemesPlace</p><h1>Skilling in the Name of...</h1><p class="home-hero-summary">Choose a curated path or jump straight into a learning experience.</p>
       <form class="hero-search" role="search" data-site-search data-catalog-url="${relativeUrl(homeFile, catalogFile)}" data-animated-search data-search-hints="${heroSearchHints}">
         <label for="hero-search-input">What do you want to learn how to do?</label>
         <span class="hero-search-controls"><input id="hero-search-input" type="search" name="query" autocomplete="off"><button type="submit" aria-label="Search">${icon("arrow")}</button></span>

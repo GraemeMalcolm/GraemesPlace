@@ -205,7 +205,7 @@ const correctSearchToken = (token, vocabulary) => {
 
 // Authentication is intentionally simulated for this static proof of concept.
 // Persist only the email address; passwords are discarded immediately.
-const authStorageKey = "ai-skills-nav:auth";
+const authStorageKey = "graemesplace:auth";
 const emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const readAuth = () => {
   try {
@@ -256,7 +256,7 @@ const profileModalitiesOptions = profileModalities?.querySelector("[data-profile
 const profileSubmit = profileDialog?.querySelector("[data-profile-submit]");
 let pendingPersonalPlaylistTrigger = null;
 let openProfileDialog = () => { };
-const pendingPersonalPlaylistKey = "ai-skills-nav:pending-personal-playlist";
+const pendingPersonalPlaylistKey = "graemesplace:pending-personal-playlist";
 const rememberPendingPersonalPlaylist = () => {
   if (!currentAuth || !pendingPersonalPlaylistTrigger) return;
   const dialog = document.querySelector("[data-personal-playlist-dialog]");
@@ -280,7 +280,7 @@ const consumePendingPersonalPlaylist = () => {
   }
 };
 const profileStorageKey = () => currentAuth
-  ? `ai-skills-nav:profile:${encodeURIComponent(currentAuth.email)}`
+  ? `graemesplace:profile:${encodeURIComponent(currentAuth.email)}`
   : null;
 const normalizeRecentPage = (recentPage) => recentPage
   && typeof recentPage.moduleSlug === "string"
@@ -627,7 +627,7 @@ if (profileLink && profileDialog && profileForm && profileEmail && profileRole &
 // concept has no account system or backend. Module paths are stored relative to
 // the site root so the same record works when GitHub Pages uses a repo subpath.
 const personalPlaylistsStorageKey = () => currentAuth
-  ? `ai-skills-nav:personal-playlists:${encodeURIComponent(currentAuth.email)}`
+  ? `graemesplace:personal-playlists:${encodeURIComponent(currentAuth.email)}`
   : null;
 
 /**
@@ -836,7 +836,7 @@ const sidebarScrollStorageKey = (() => {
   const rootLink = navigation?.querySelector(".playlist-link") || navigation?.querySelector("a[href]");
   if (!navigation || !rootLink) return null;
   const rootUrl = new URL(rootLink.href, window.location.href);
-  return `ai-skills-nav:sidebar-scroll:${navigation.getAttribute("aria-label")}:${rootUrl.pathname}${rootUrl.search}`;
+  return `graemesplace:sidebar-scroll:${navigation.getAttribute("aria-label")}:${rootUrl.pathname}${rootUrl.search}`;
 })();
 
 const saveSidebarScroll = () => {
@@ -971,7 +971,7 @@ if (ratingDialog && moduleSlug) {
   const submitButton = ratingDialog.querySelector("[data-rating-submit]");
   const stars = [...ratingDialog.querySelectorAll("[data-rating-value]")];
   const storageKey = () => currentAuth
-    ? `ai-skills-nav:rating:${encodeURIComponent(currentAuth.email)}:${encodeURIComponent(moduleSlug)}`
+    ? `graemesplace:rating:${encodeURIComponent(currentAuth.email)}:${encodeURIComponent(moduleSlug)}`
     : "";
   const readRating = () => {
     try {
@@ -1034,7 +1034,7 @@ document.querySelectorAll("[data-pivot]").forEach((pivot) => {
   // their tabs in a different order. This lets a learner's choice (for example,
   // "Text") carry to another equivalent pivot in the same module.
   const pivotSignature = tabs.map((tab) => normalizePivot(tab.textContent)).sort().join("|");
-  const storageKey = moduleSlug ? `ai-skills-nav:pivots:${moduleSlug}` : "";
+  const storageKey = moduleSlug ? `graemesplace:pivots:${moduleSlug}` : "";
   const readPreferences = () => {
     if (!storageKey) return {};
     try {
@@ -1340,7 +1340,7 @@ if (personalPlaylistsPage) {
       shareTrigger.hidden = false;
     }
 
-    document.title = `${playlist.name} | AI Skills Nav`;
+    document.title = `${playlist.name} | GraemesPlace`;
     const frame = personalPlaylistsPage.closest(".site-frame");
     const navigation = frame.querySelector("[data-personal-playlist-navigation]");
     // This function also runs after a reorder/removal, so replace the existing
@@ -1684,7 +1684,7 @@ if (personalizedPlanPage && currentAuth) {
 // ---------------------------------------------------------------------------
 // Home owns the filter dialog; all catalog pages consume the same persisted
 // state so navigation does not reset the user's catalog view.
-const catalogFilterStorageKey = "ai-skills-nav:catalog-filters";
+const catalogFilterStorageKey = "graemesplace:catalog-filters";
 const filterFields = ["role", "experience_type", "credential_type", "level", "modalities", "duration"];
 const durationLabels = ["Minutes", "Hours", "Days"];
 const filterDialog = document.querySelector("[data-filter-dialog]");
@@ -2634,7 +2634,7 @@ if (agent) {
     if (mcp.tool) return mcp.tool;
     if (!mcp.initPromise) {
       mcp.initPromise = (async () => {
-        await mcpRpc("initialize", { protocolVersion: mcp.protocolVersion, capabilities: {}, clientInfo: { name: "ai-skills-nav", version: "1.0.0" } });
+        await mcpRpc("initialize", { protocolVersion: mcp.protocolVersion, capabilities: {}, clientInfo: { name: "graemesplace", version: "1.0.0" } });
         await mcpRpc("notifications/initialized", undefined, true);
         const result = await mcpRpc("tools/list", {});
         // Prefer a search-named tool but remain compatible if Learn exposes a

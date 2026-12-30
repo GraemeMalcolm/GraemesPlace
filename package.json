@@ -1,8 +1,8 @@
 {
-  "name": "ai-skills-nav",
+  "name": "graemesplace",
   "version": "1.0.0",
   "private": true,
-  "description": "Static learning site generator for AI Skills Nav content.",
+  "description": "Static site generator for GraemesPlace.",
   "scripts": {
     "build": "node scripts/build.mjs"
   },

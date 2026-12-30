@@ -1,8 +1,8 @@
-# AI Skills Nav implementation specification
+# GraemesPlace implementation specification
 
 ## 1. Purpose
 
-AI Skills Nav is a content-driven learning site for discovering and consuming Microsoft skilling content. This specification describes the implemented product closely enough for a coding agent to recreate it from the repository's Markdown, YAML, JSON, image, and audio assets.
+GraemesPlace is a content-driven learning site for discovering and consuming Microsoft skilling content. This specification describes the implemented product closely enough for a coding agent to recreate it from the repository's Markdown, YAML, JSON, image, and audio assets.
 
 The application MUST:
 
@@ -322,7 +322,7 @@ The output route contract is:
 
 `page-slug` is the page filename without its extension.
 
-Every route MUST use relative links to global assets, content assets, and other generated routes. Every document MUST include UTF-8 metadata, a responsive viewport, English language declaration, page title in the form `<title> | AI Skills Nav`, global CSS, deferred global JavaScript, a skip link, site header, breadcrumbs, and a main landmark.
+Every route MUST use relative links to global assets, content assets, and other generated routes. Every document MUST include UTF-8 metadata, a responsive viewport, English language declaration, page title in the form `<title> | GraemesPlace`, global CSS, deferred global JavaScript, a skip link, site header, breadcrumbs, and a main landmark.
 
 ### 5.1 Module route behavior
 
@@ -462,7 +462,7 @@ Profile MUST display the normalized signed-in email address, a primary-role sele
 Store each user's selected role, other roles, and preferred modalities under:
 
 ```text
-ai-skills-nav:profile:<encoded-normalized-email>
+graemesplace:profile:<encoded-normalized-email>
 ```
 
 The personalized-plan route MUST require sign-in and a valid role. On every visit, its filters MUST initialize from the profile's primary role, other roles, and preferred modalities and MUST indicate that filters are active. Learners MAY override those filters without changing their saved profile. **Skilling for my role** MUST always use the profile's primary role, even when that role is deselected in the page filter, and MUST apply the selected modality values but no other metadata filters. **Skilling for other roles of interest** MUST use the currently selected non-primary roles and modalities but no other metadata filters, and MUST exclude items that also target the primary role. Search MAY refine these two role-based sections. **Skilling for my organization** MUST render all accessible skilling assigned to the signed-in email domain without applying search or metadata filters. **My playlists** MUST render every personal playlist for the signed-in user without applying search or metadata filters. Profile and plan state MUST remain isolated between signed-in email addresses.
@@ -476,7 +476,7 @@ Personal playlists are browser-local, email-scoped collections. They require sim
 Use the local-storage key:
 
 ```text
-ai-skills-nav:personal-playlists:<encoded-normalized-email>
+graemesplace:personal-playlists:<encoded-normalized-email>
 ```
 
 Store an array with this shape:
@@ -626,7 +626,7 @@ Tabs MUST support click, Left Arrow, Right Arrow, Home, and End. They MUST updat
 Store preferences under:
 
 ```text
-ai-skills-nav:pivots:<module-slug>
+graemesplace:pivots:<module-slug>
 ```
 
 The value is an object mapping a sorted, normalized tab-label signature to the normalized selected label. Matching pivot groups in the same module MUST reuse the selection. Storage unavailability MUST not prevent pivot use.
@@ -691,7 +691,7 @@ For documentation intent, attempt an MCP request to:
 https://learn.microsoft.com/api/mcp
 ```
 
-Use MCP protocol version `2025-06-18` and client identity `ai-skills-nav` version `1.0.0`:
+Use MCP protocol version `2025-06-18` and client identity `graemesplace` version `1.0.0`:
 
 1. Send `initialize`.
 2. Send `notifications/initialized`.
